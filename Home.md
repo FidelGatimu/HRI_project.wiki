@@ -48,3 +48,9 @@ Consider the image below
 ![part9](https://github.com/FidelGatimu/HRI_project/assets/44786664/bb76e1f7-4ecf-4406-bfb8-ed4b85b67c2f)
 
 As you can see we have to use a recording component to record all the structurally reclined planes and then store them in a plane component. Then we comply with this and use the Python component to upload to the database. The ultimate goal would be to have a real-time updateable database whereby you can upload and retrieve data simultaneously as you interact with the robot and the data is organized in the correct structure and columns, rows etc. 
+
+## Bonus section (Miscellaneous)
+In this part, there will be updates on any random progress made with this project. 
+* Sometimes there will be unexpected errors encountered such as the one shown below: 
+![Memory error](https://github.com/FidelGatimu/HRI_project/assets/44786664/09c74520-6067-42df-9dc9-bb75d7217bae)
+This is a good thing because you are making progress and you learn better through fixing errors. When I encountered this the fix that worked for me was to restart everything again. As a rule of thumb when faced with a new error that is not syntax related sometimes a simple restart is all that is needed. 
