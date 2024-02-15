@@ -30,3 +30,52 @@ In the next image below you can see that they update the database but one code d
 
 ![js](https://github.com/FidelGatimu/HRI_project/assets/44786664/d0169f97-3839-414b-9c7c-a0d239813fcb)
 
+The anatomy of the working code to update the database is like so: `import sqlite3
+import json
+import Rhino.Geometry as rg
+
+# Assuming Intermediate_PLNS is a Grasshopper input variable
+# Access the data directly from the Grasshopper input
+data_list = Intermediate_PLNS
+
+# Connect to the SQLite database
+conn = sqlite3.connect(r'D:\Courses\Python projects\Robotic Fabrication Database\Robotic Fabrication\kuka.db')
+c = conn.cursor()
+
+# Specify the table name and column name
+table_name = 'robot_data'
+column_name = 'label'
+
+# Create a list to store plane data dictionaries
+plane_data_list = []
+
+# Iterate over the plane data and create dictionaries
+for i, data in enumerate(data_list):
+    if isinstance(data, rg.Plane):
+        plane_dict = {
+            'Origin': [data.OriginX, data.OriginY, data.OriginZ],
+            'XAxis': [data.XAxis.X, data.XAxis.Y, data.XAxis.Z],
+            'YAxis': [data.YAxis.X, data.YAxis.Y, data.YAxis.Z],
+            'ZAxis': [data.ZAxis.X, data.ZAxis.Y, data.ZAxis.Z]
+        }
+        plane_data_list.append(plane_dict)
+
+# Convert the list of dictionaries to a JSON string
+all_plane_data_json = json.dumps(plane_data_list)
+
+try:
+    # Update the database with the concatenated plane data
+    c.execute('''
+        UPDATE {} 
+        SET {} = ?
+        WHERE rowid = 1
+    '''.format(table_name, column_name), (all_plane_data_json,))
+    print("Row updated successfully.")
+except sqlite3.Error as e:
+    print("Error updating row: {}".format(e))
+
+# Commit changes and close the connection
+conn.commit()
+conn.close()
+a = Intermediate_PLNS`
+
