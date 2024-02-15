@@ -8,7 +8,16 @@ To successfully run this project there are a few requirements that you need to h
 
 ## Project description
 * In the code section of this GitHub, the first thing you need to familiarize yourself with is the Database.py code. This is the code that has all the code needed to create the database you want. It gives a step-by-step guide on how to create a database, the data structures and close the connection to the database.
-*  Once you have created the database, you open the Fabrication-Grammars-Interaction-Modes file in Grasshopper and you familiarize yourself with the full script. The most important part however regarding working with the database is on the extreme left of the script. 
+*  Once you have created the database, you open the Fabrication-Grammars-Interaction-Modes file in Grasshopper and you familiarize yourself with the full script. The most important part however regarding working with the database is on the extreme left of the script as shown in the image below. 
 
 
 ![script](https://github.com/FidelGatimu/HRI_project/assets/44786664/48676595-3ab5-494b-83fb-0aef1dc38866)
+
+In the attached image you will see the progress of how we attempted to update the database with the plane data from our interaction with the Robotic arm. The test components i.e. test 3, test 4 and so on are a collection of plane values which we want to upload on the database and later retrieve. How you use the Python components to see how they work is you take a Python component attach it to the test components and then run the code as shown below:
+![dds](https://github.com/FidelGatimu/HRI_project/assets/44786664/638bf1db-626b-49fe-89b4-7f7c8353ec40)
+
+ After you open the SQLite browser see if the database was updated or not. Also, note I have attached all the Python components with descriptions so you know which one works and which one does not. For example, as shown below the 2 Python components do not work and you can see in the description put why  they do not work:
+
+![1n2](https://github.com/FidelGatimu/HRI_project/assets/44786664/e50734a4-d868-4396-a757-18e55d2dd82a)
+
+In the next image below you can see that they update the database but one code does not update the database as one row but rather separates the plane values into different rows but this is not what we want. The final image as seen uploads the data as a single unit and therefore the database is updated as a single row. 
