@@ -30,5 +30,21 @@ In the next image below you can see that they update the database but one code d
 
 ![js](https://github.com/FidelGatimu/HRI_project/assets/44786664/d0169f97-3839-414b-9c7c-a0d239813fcb)
 
+* The following thread will shed some light as to why we first parse the planes to JSON before we update the database and then deserialize the JSON when we retrieve the data. Read it [here](https://discourse.mcneel.com/t/sqlite-in-rhinopython/24183/24)
+
+* Once you can successfully update the database with the plane data the next step would be to retrieve it. The following section of the grasshopper script shows the code responsible for retrieving data from the database. The first image shows a more manual way of retrieving the code where you would have to specify the specific ID that you want from the database. And the second image shows a more parametric way of doing it where we use a number slider to automatically switch the ID and automate the process of retrieving the data further. 
 
 
+![retrieve1](https://github.com/FidelGatimu/HRI_project/assets/44786664/06695f2f-f925-4395-b9b6-30121749a4f9)
+
+
+![retrieve2](https://github.com/FidelGatimu/HRI_project/assets/44786664/88dc7829-86df-4265-9517-0e58e6804bc4)
+
+## Next development steps
+
+* My recommendation for the next development steps of this project is to find a way to incorporate the Python components into the main script. So instead of storing the planar data into the plane components and then using these to upload to the database and retrieving to have the Python components directly integrated into the scrips we completely disregard the planar components from the script. 
+Consider the image below
+
+![part9](https://github.com/FidelGatimu/HRI_project/assets/44786664/bb76e1f7-4ecf-4406-bfb8-ed4b85b67c2f)
+
+As you can see we have to use a recording component to record all the structurally reclined planes and then store them in a plane component. Then we comply with this and use the Python component to upload to the database. The ultimate goal would be to have a real-time updateable database whereby you can upload and retrieve data simultaneously as you interact with the robot and the data is organized in the correct structure and columns, rows etc. 
